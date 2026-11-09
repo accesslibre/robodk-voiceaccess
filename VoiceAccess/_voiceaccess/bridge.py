@@ -10,8 +10,11 @@ import signal
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from _voiceaccess.bootstrap import load_api
-from _voiceaccess.reader import StationReader
-from _voiceaccess.toolbar import sync_toolbar
+# SDK imports can emit optional GUI dependency warnings. Keep stdout reserved
+# for the JSON-lines protocol even when Tk/PySide is unavailable.
+with contextlib.redirect_stdout(sys.stderr):
+    from _voiceaccess.reader import StationReader
+    from _voiceaccess.toolbar import sync_toolbar
 
 
 def serve(port):

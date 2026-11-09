@@ -14,6 +14,7 @@ package: build
 
 unit:
 	mkdir -p build/tests build/reports/evidence
+	$(PYTHON) tests/verify_bridge_import.py
 	$(PYTHON) tests/verify_deactivation.py
 	$(PYTHON) tests/verify_dock_routing.py
 	$(PYTHON) tests/verify_toolbar.py
