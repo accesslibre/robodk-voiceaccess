@@ -37,7 +37,10 @@ def verify(package):
             "dc": "http://purl.org/dc/elements/1.1/",
         }
         assert "unofficial" in core.findtext("dc:title", namespaces=namespaces).lower()
-        assert core.findtext("dc:creator", namespaces=namespaces) == "VoiceAccess contributors"
+        assert core.findtext("dc:creator", namespaces=namespaces) == "mugiwarafx"
+        assert manifest.findtext("m:extraProperties/m:company", namespaces=manifest_ns) == "LibreAccessibility"
+        assert core.findtext("cp:lastModifiedBy", namespaces=namespaces) == "LibreAccessibility"
+        assert core.findtext("cp:revision", namespaces=namespaces) == "2"
         assert core.findtext("cp:version", namespaces=namespaces) == VERSION
         config = configparser.ConfigParser()
         config.read_string(archive.read("VoiceAccess/AppConfig.ini").decode())

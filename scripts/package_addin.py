@@ -12,7 +12,8 @@ CORE = "http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
 DC = "http://purl.org/dc/elements/1.1/"
 RELS = "http://schemas.openxmlformats.org/package/2006/relationships"
 TYPES = "http://schemas.openxmlformats.org/package/2006/content-types"
-PUBLISHER = "VoiceAccess contributors"
+PUBLISHER = "LibreAccessibility"
+AUTHOR = "mugiwarafx"
 
 
 def xml(element):
@@ -47,12 +48,12 @@ def metadata():
     core = ET.Element(f"{{{CORE}}}coreProperties")
     for namespace, key, value in (
         (CORE, "category", "Application"), (CORE, "contentStatus", "Draft"),
-        (DC, "creator", PUBLISHER), (CORE, "lastModifiedBy", PUBLISHER),
+        (DC, "creator", AUTHOR), (CORE, "lastModifiedBy", PUBLISHER),
         (DC, "title", "VoiceAccess (unofficial)"),
         (DC, "description", "Unofficial VoiceOver helper for reading RoboDK stations and simulations"),
         (DC, "identifier", "com.robodk.voiceaccess"), (DC, "language", "eng"),
         (CORE, "version", VERSION),
-        (CORE, "revision", "1"),
+        (CORE, "revision", "2"),
     ):
         ET.SubElement(core, f"{{{namespace}}}{key}").text = value
     (ADDIN/"core_properties.xml").write_bytes(xml(core))

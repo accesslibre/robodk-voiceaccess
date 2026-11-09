@@ -9,6 +9,8 @@ available in RoboDK, with additional context drawn from the RoboDK API.
 **This is an independent, unofficial project. It is not affiliated with, endorsed
 by, or supported by RoboDK.**
 
+Publisher: **LibreAccessibility**. Author: **mugiwarafx**.
+
 ## Current status
 
 VoiceAccess is an early **macOS / VoiceOver** preview, currently version **0.4.3**.
