@@ -4,9 +4,12 @@ VoiceAccess complements RoboDK's existing accessibility with a keyboard-accessib
 station tree, item details, and simulation narration. It is an independent project,
 not affiliated with, endorsed by, or supported by RoboDK.
 
-The current 0.4.2 preview supports macOS and VoiceOver. Windows/NVDA and Linux/Orca
+The current 0.4.3 preview supports macOS and VoiceOver. Windows/NVDA and Linux/Orca
 integration are planned, not implemented. The included native dock is built for
-the host's Qt version; the tested configuration is Qt 6.10.1 on macOS x86_64.
+the host's Qt version. The universal package includes x86_64 and arm64 slices.
+Runtime testing covers RoboDK 6.0.6.26900 / Qt 6.10.1 on Intel. Native ARM
+runtime and VoiceOver on Apple Silicon remain unvalidated. An Intel RoboDK
+host requires Rosetta on Apple Silicon and loads the Intel dock slice.
 
 Install the `.rdkp` package through RoboDK's Add-in Manager. Open the panel using
 the **VA** icon, the VoiceAccess menu, an item's context menu, or Command+Option+V.

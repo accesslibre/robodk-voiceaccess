@@ -1,4 +1,8 @@
 #pragma once
+// Qt 6.10.1 uses __yield on ARM; newer Clang requires its ACLE declaration.
+#if defined(__aarch64__)
+#include <arm_acle.h>
+#endif
 #include <QObject>
 #include <QLibrary>
 #include <QPointer>

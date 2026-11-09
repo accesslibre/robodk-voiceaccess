@@ -23,6 +23,7 @@ def xml(element):
 def files():
     return sorted(p for p in ADDIN.rglob("*") if p.is_file()
                   and "__pycache__" not in p.parts and p.suffix != ".pyc"
+                  and (p.suffix != ".dylib" or p.name in (DOCK_LIBRARY, NATIVE_LIBRARY))
                   and p.name not in (".DS_Store", "manifest.xml", "core_properties.xml"))
 
 
@@ -31,6 +32,9 @@ def metadata():
     manifest = ET.Element(f"{{{MANIFEST}}}packageManifest", version="1.0")
     properties = ET.SubElement(manifest, f"{{{MANIFEST}}}extraProperties")
     ET.SubElement(properties, f"{{{MANIFEST}}}company").text = PUBLISHER
+    ET.SubElement(properties, f"{{{MANIFEST}}}website").text = "https://github.com/mugiwarafx/robodk-voiceaccess"
+    ET.SubElement(properties, f"{{{MANIFEST}}}repository").text = "https://github.com/mugiwarafx/robodk-voiceaccess"
+    ET.SubElement(properties, f"{{{MANIFEST}}}documentation").text = "https://github.com/mugiwarafx/robodk-voiceaccess/blob/main/README.md"
     ET.SubElement(properties, f"{{{MANIFEST}}}icon").text = "/icon.svg"
     assets = ET.SubElement(manifest, f"{{{MANIFEST}}}assets")
     for path in files():
@@ -48,6 +52,7 @@ def metadata():
         (DC, "description", "Unofficial VoiceOver helper for reading RoboDK stations and simulations"),
         (DC, "identifier", "com.robodk.voiceaccess"), (DC, "language", "eng"),
         (CORE, "version", VERSION),
+        (CORE, "revision", "1"),
     ):
         ET.SubElement(core, f"{{{namespace}}}{key}").text = value
     (ADDIN/"core_properties.xml").write_bytes(xml(core))

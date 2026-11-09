@@ -14,7 +14,7 @@ app = ADDIN / "_native/VoiceAccess.app/Contents"
     "CFBundleVersion": BUILD_TAG, "LSMinimumSystemVersion": MACOS_TARGET,
     "NSHighResolutionCapable": True, "LSUIElement": True,
 }))
-build = ROOT / "build/standalone"
+build = ROOT / "build/standalone" / ARCHITECTURE
 build.mkdir(parents=True, exist_ok=True)
 output = build / "VoiceAccess"
 subprocess.run([

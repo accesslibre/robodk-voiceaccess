@@ -11,7 +11,7 @@ by, or supported by RoboDK.**
 
 ## Current status
 
-VoiceAccess is an early **macOS / VoiceOver** preview, currently version **0.4.2**.
+VoiceAccess is an early **macOS / VoiceOver** preview, currently version **0.4.3**.
 The sidebar runs inside RoboDK. When VoiceOver is active, VoiceAccess uses native
 accessible controls and sends announcements to VoiceOver; its own speech engine
 stays silent. With VoiceOver off, an optional local macOS voice provides speech.
@@ -23,9 +23,15 @@ stays silent. With VoiceOver off, an optional local macOS voice provides speech.
 | Linux | Orca | Planned; not implemented yet. |
 
 The current dock has been tested with RoboDK **6.0.6.26900**, Qt **6.10.1**, and
-macOS on **x86_64**. Other RoboDK/Qt combinations and Apple Silicon builds need
-separate validation. It does not provide complete screen-reader access to every
+macOS on **x86_64**. The universal package includes compiled **x86_64 + arm64**
+slices. Native ARM runtime and Apple Silicon VoiceOver interaction remain
+unvalidated. The inspected RoboDK host is Intel-only and requires Rosetta on
+Apple Silicon; its dock uses the Intel slice. A native ARM host needs matching
+ARM Qt 6.10.1 libraries. Other RoboDK/Qt combinations need separate validation. It does not provide complete screen-reader access to every
 part of RoboDK.
+
+RoboDK [6.1.0 introduced native Apple Silicon support](https://robodk.com/whatsnew).
+That native host configuration has not been tested with this preview.
 
 ## What it does
 
@@ -60,7 +66,7 @@ An installable add-in is a `.rdkp` package built from this source. The repositor
 does not include compiled binaries, RoboDK robot models, or historical packages.
 See [Building and development](docs/development.md) to build one locally.
 
-1. Install the resulting `dist/VoiceAccess-0.4.2.rdkp` through RoboDK's Add-in Manager
+1. Install the resulting `dist/VoiceAccess-0.4.3-macos-universal.rdkp` through RoboDK's Add-in Manager
    and enable VoiceAccess.
 2. Open a station and activate **VA** or **VoiceAccess → Open VoiceAccess**.
 3. Navigate the sidebar tree with **⌘↑ / ⌘↓**. Use **⌘→ / ⌘←** to expand or collapse

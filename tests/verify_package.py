@@ -16,6 +16,7 @@ def verify(package):
     with zipfile.ZipFile(package) as archive:
         assert archive.testzip() is None, "The archive has corrupt entries"
         names = archive.namelist()
+        assert {PurePosixPath(name).name for name in names if name.endswith(".dylib")} == {DOCK_LIBRARY, NATIVE_LIBRARY}
         assert len(names) == len(set(names)), "The archive has duplicate entries"
         for name in names:
             path = PurePosixPath(name)

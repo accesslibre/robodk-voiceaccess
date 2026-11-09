@@ -1,7 +1,12 @@
 PYTHON ?= python3
 QMAKE ?= $(if $(VOICEACCESS_QT),$(VOICEACCESS_QT)/bin/qmake,qmake)
 
-.PHONY: build package unit integration fixture install-development
+.PHONY: build package universal-package unit integration fixture install-development
+
+universal-package:
+	$(PYTHON) scripts/build_universal.py
+	$(PYTHON) scripts/package_addin.py --output dist/VoiceAccess-$$(sed -n 's/^Version=//p' VoiceAccess/AppConfig.ini)-macos-universal.rdkp
+	$(PYTHON) tests/verify_universal.py dist/VoiceAccess-$$(sed -n 's/^Version=//p' VoiceAccess/AppConfig.ini)-macos-universal.rdkp
 
 build:
 	$(PYTHON) scripts/build_voiceaccess.py

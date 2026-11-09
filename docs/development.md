@@ -18,18 +18,37 @@ Set the Qt location and build:
 ```sh
 python3 -m venv .venv
 export VOICEACCESS_QT="/path/to/Qt/6.10.1/macos"
-make build PYTHON=.venv/bin/python
-make package PYTHON=.venv/bin/python
+make universal-package PYTHON=.venv/bin/python
 ```
 
-The add-in is written to `dist/VoiceAccess-0.4.2.rdkp`. Install it through RoboDK's
+The add-in is written to `dist/VoiceAccess-0.4.3-macos-universal.rdkp`. Install it through RoboDK's
 Add-in Manager. Builds are ad-hoc signed for local use; they are not notarized
 macOS releases. The build targets macOS 13 or later, but validation so far has
 been on the development machine, not across all supported OS versions.
 
-`VOICEACCESS_ARCH` can explicitly select the target architecture. Match it to the
-RoboDK process and Qt SDK. Apple Silicon builds have not yet been validated.
+The universal target builds real Intel and ARM slices separately, merges all three
+Mach-O deliverables with `lipo`, and signs the merged files and app bundle. Qt must
+contain both architectures. Per-architecture object directories prevent stale
+objects being reused across CPU targets. `verify_universal.py` checks slices,
+signatures, minimum OS and portable linkage from the extracted package.
+
+For a thin development build, set `VOICEACCESS_ARCH=x86_64` or `arm64` and run
+`make package`. Match the RoboDK process, not just the physical CPU. macOS selects
+the matching slice automatically when loading the universal dock and its Swift
+library; the standalone executable can communicate across architectures via TCP.
 The build fails early when `qmake` reports an incompatible Qt version.
+
+The inspected local RoboDK executable is x86_64-only, whereas Qt 6.10.1 contains
+both slices. That RoboDK build requires Rosetta on Apple Silicon and will load the
+Intel slice. Native ARM dock execution needs a native ARM RoboDK host with matching
+Qt. Cross-compilation verifies ARM buildability, not ARM runtime behavior.
+No native ARM runtime or Apple Silicon VoiceOver validation is claimed.
+RoboDK's [release history](https://robodk.com/whatsnew) lists native Apple Silicon
+support from 6.1.0; that host is a separate, untested runtime configuration here.
+
+If the local command-line toolchain cannot locate its C++ headers, set
+`CPLUS_INCLUDE_PATH` to `$(xcrun --show-sdk-path)/usr/include/c++/v1` for the build.
+No machine-specific SDK path is written into source.
 
 ## Development installation
 
@@ -111,3 +130,10 @@ the archive's metadata, assets, license notices, and executable permissions.
 Generated metadata, native binaries, reports, station files, and local history are
 excluded from version control. Preserve third-party copyright and license files
 when updating vendored SDK components.
+
+After building and verifying the universal package, prepare the local submission
+bundle with `python scripts/package_marketplace.py`. It writes `dist/marketplace/`
+and `dist/VoiceAccess-0.4.3-marketplace-review.zip`, containing the listing, final
+metadata, icon, screenshot, release/install notes, package and checksums. This
+command does not send or publish anything. The listing draft is maintained in
+`docs/marketplace.md`; the release notes record the verification scope.

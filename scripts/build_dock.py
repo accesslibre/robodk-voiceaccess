@@ -19,7 +19,7 @@ if qt_version != QT_VERSION:
     raise SystemExit(f"This build targets Qt {QT_VERSION}; qmake reports {qt_version}. Set VOICEACCESS_QT.")
 output = ADDIN / "_dock"
 output.mkdir(parents=True, exist_ok=True)
-build = ROOT / "build/native-dock"
+build = ROOT / "build/native-dock" / ARCHITECTURE
 build.mkdir(parents=True, exist_ok=True)
 (build / "VoiceAccessBuild.h").write_text(
     f'#define VOICEACCESS_VERSION "{VERSION}"\n'
@@ -37,17 +37,21 @@ subprocess.run([
 ], check=True)
 subprocess.run(["codesign", "--force", "--sign", "-", str(native_output)], check=True)
 native_output.replace(output / NATIVE_LIBRARY)
+artifacts = build / "artifacts"
+artifacts.mkdir(parents=True, exist_ok=True)
+dock_output = artifacts / DOCK_LIBRARY
 subprocess.run([
-    qmake, str(ROOT / "native/dock/voiceaccessdock.pro"), f"DESTDIR={output}",
+    qmake, str(ROOT / "native/dock/voiceaccessdock.pro"), f"DESTDIR={artifacts}",
     f"VOICEACCESS_BUILD_TAG={BUILD_TAG}", f"QMAKE_APPLE_DEVICE_ARCHS={ARCHITECTURE}",
 ], cwd=build, check=True)
 subprocess.run(["make", "-j4"], cwd=build, check=True)
 # The host already supplies Qt. Do not publish the developer's Qt install path.
 qt_lib = subprocess.check_output([qmake, "-query", "QT_INSTALL_LIBS"], text=True).strip()
-commands = subprocess.check_output(["otool", "-l", str(output / DOCK_LIBRARY)], text=True)
+commands = subprocess.check_output(["otool", "-l", str(dock_output)], text=True)
 if f"path {qt_lib} (offset" in commands:
-    subprocess.run(["install_name_tool", "-delete_rpath", qt_lib, str(output / DOCK_LIBRARY)], check=True)
-subprocess.run(["install_name_tool", "-id", f"@rpath/{DOCK_LIBRARY}", str(output / DOCK_LIBRARY)], check=True)
-subprocess.run(["codesign", "--force", "--sign", "-", str(output / DOCK_LIBRARY)], check=True)
+    subprocess.run(["install_name_tool", "-delete_rpath", qt_lib, str(dock_output)], check=True)
+subprocess.run(["install_name_tool", "-id", f"@rpath/{DOCK_LIBRARY}", str(dock_output)], check=True)
+subprocess.run(["codesign", "--force", "--sign", "-", str(dock_output)], check=True)
+dock_output.replace(output / DOCK_LIBRARY)
 (output / "ENABLED").write_text(f"VoiceAccess {VERSION}: macOS {ARCHITECTURE}, Qt {QT_VERSION}\n")
 print(output)
