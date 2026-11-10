@@ -33,7 +33,7 @@ def metadata():
     manifest = ET.Element(f"{{{MANIFEST}}}packageManifest", version="1.0")
     properties = ET.SubElement(manifest, f"{{{MANIFEST}}}extraProperties")
     ET.SubElement(properties, f"{{{MANIFEST}}}company").text = PUBLISHER
-    ET.SubElement(properties, f"{{{MANIFEST}}}email").text = "accessibility@robodk.com"
+    ET.SubElement(properties, f"{{{MANIFEST}}}email").text = "info@robodk.com"
     ET.SubElement(properties, f"{{{MANIFEST}}}website").text = "https://github.com/mugiwarafx/robodk-voiceaccess"
     ET.SubElement(properties, f"{{{MANIFEST}}}repository").text = "https://github.com/mugiwarafx/robodk-voiceaccess"
     ET.SubElement(properties, f"{{{MANIFEST}}}documentation").text = "https://github.com/mugiwarafx/robodk-voiceaccess/blob/main/README.md"
@@ -54,7 +54,7 @@ def metadata():
         (DC, "description", "Unofficial VoiceOver helper for reading RoboDK stations and simulations"),
         (DC, "identifier", "com.robodk.voiceaccess"), (DC, "language", "eng"),
         (CORE, "version", VERSION),
-        (CORE, "revision", "3"),
+        (CORE, "revision", "4"),
     ):
         ET.SubElement(core, f"{{{namespace}}}{key}").text = value
     (ADDIN/"core_properties.xml").write_bytes(xml(core))

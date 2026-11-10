@@ -4,7 +4,7 @@ VoiceAccess complements RoboDK's existing accessibility with a keyboard-accessib
 station tree, item details, and simulation narration. It is an independent project,
 not affiliated with, endorsed by, or supported by RoboDK.
 
-Publisher: mugiwarafx. Author: mugiwarafx. Contact: accessibility@robodk.com.
+Publisher: mugiwarafx. Author: mugiwarafx. Contact: info@robodk.com.
 
 The current 0.4.3 preview supports macOS and VoiceOver. Windows/NVDA and Linux/Orca
 integration are planned, not implemented. The included native dock is built for

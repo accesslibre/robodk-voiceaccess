@@ -9,13 +9,13 @@ Prepared for review. This listing and the 0.4.3 package have not been published.
 - **Author:** mugiwarafx
 - **Version:** 0.4.3 preview
 - **Unique identifier:** com.robodk.voiceaccess
-- **Revision:** 3
+- **Revision:** 4
 - **Keywords:** accessibility, VoiceOver, screen reader, macOS, station navigation, simulation narration
 - **Category:** Application / accessibility
 - **Summary:** Explore RoboDK stations with an accessible tree, spoken item details, and simulation narration on macOS.
 - **License:** MIT for original code; bundled RoboDK components retain their licenses.
 - **Source:** https://github.com/mugiwarafx/robodk-voiceaccess
-- **Contact:** accessibility@robodk.com
+- **Contact:** info@robodk.com
 - **Issue tracker:** https://github.com/mugiwarafx/robodk-voiceaccess/issues
 - **Icon:** `VoiceAccess/icon.svg`
 - **Screenshot:** `docs/assets/voiceaccess-sidebar.png`

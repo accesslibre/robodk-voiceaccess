@@ -40,8 +40,8 @@ def verify(package):
         assert core.findtext("dc:creator", namespaces=namespaces) == "mugiwarafx"
         assert manifest.findtext("m:extraProperties/m:company", namespaces=manifest_ns) == "mugiwarafx"
         assert core.findtext("cp:lastModifiedBy", namespaces=namespaces) == "mugiwarafx"
-        assert core.findtext("cp:revision", namespaces=namespaces) == "3"
-        assert manifest.findtext("m:extraProperties/m:email", namespaces=manifest_ns) == "accessibility@robodk.com"
+        assert core.findtext("cp:revision", namespaces=namespaces) == "4"
+        assert manifest.findtext("m:extraProperties/m:email", namespaces=manifest_ns) == "info@robodk.com"
         assert core.findtext("cp:version", namespaces=namespaces) == VERSION
         config = configparser.ConfigParser()
         config.read_string(archive.read("VoiceAccess/AppConfig.ini").decode())

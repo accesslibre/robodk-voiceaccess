@@ -2,8 +2,8 @@
 
 This release candidate has not been published or submitted to the Marketplace.
 
-Revision 3 identifies mugiwarafx as the publisher and author, with
-accessibility@robodk.com as the contact. This is a metadata and documentation repackage; the universal native
+Revision 4 identifies mugiwarafx as the publisher and author, with
+info@robodk.com as the contact. This is a metadata and documentation repackage; the universal native
 binaries are unchanged from revision 1. The identifier and existing repository
 URLs are unchanged. Original and third-party copyright notices are preserved.
 

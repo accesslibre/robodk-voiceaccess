@@ -115,7 +115,7 @@ and localization.
 derive binary/module names and add-in metadata from it. `package_addin.py` creates
 the OPC relationships, manifest, and installable ZIP package without an external
 packaging tool. Metadata identifies mugiwarafx as the publisher,
-credits mugiwarafx as the author, sets accessibility@robodk.com as the contact,
+credits mugiwarafx as the author, sets info@robodk.com as the contact,
 and explicitly describes
 the project as unofficial. `make package` also checks
 the archive's metadata, assets, license notices, and executable permissions.

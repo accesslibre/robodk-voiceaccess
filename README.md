@@ -9,7 +9,7 @@ available in RoboDK, with additional context drawn from the RoboDK API.
 **This is an independent, unofficial project. It is not affiliated with, endorsed
 by, or supported by RoboDK.**
 
-Publisher: **mugiwarafx**. Author: **mugiwarafx**. Contact: **accessibility@robodk.com**.
+Publisher: **mugiwarafx**. Author: **mugiwarafx**. Contact: **info@robodk.com**.
 
 ## Current status
 
